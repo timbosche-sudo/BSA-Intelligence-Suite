@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSA Intelligence Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1E2B5C;
+    --blue: #00529B;
+    --light-blue: #70AFD7;
+    --accent: #C8A96E;
+    --bg: #F4F6FA;
+    --card-bg: #FFFFFF;
+    --text: #1A1E2E;
+    --muted: #6B7280;
+    --border: #E2E8F0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+  }
+
+  .bsa-logo {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+
+  .header-right {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 60%, #0d2a5a 100%);
+    padding: 80px 48px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(112,175,215,0.10) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 30%;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .hero-inner {
+    max-width: 820px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 1.18;
+    margin-bottom: 24px;
+    letter-spacing: -0.3px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--light-blue);
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 600px;
+  }
+
+  .hero p {
+    font-size: 15.5px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .hero p strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  /* GRID */
+  .grid-section {
+    padding: 56px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .tool-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 28px 52px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.22s ease;
+    position: relative;
+    overflow: hidden;
+    display: block;
+  }
+
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--light-blue));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .tool-card:hover {
+    border-color: var(--light-blue);
+    box-shadow: 0 8px 32px rgba(0,82,155,0.12);
+    transform: translateY(-2px);
+  }
+
+  .tool-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .tool-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #EEF4FA 0%, #F8FBFF 100%);
+    border-color: rgba(0,82,155,0.2);
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--light-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 18px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: rgba(0,82,155,0.08);
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all 0.2s ease;
+  }
+
+  .tool-card:hover .card-arrow {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: rgba(0,82,155,0.07);
+    border-radius: 20px;
+    padding: 5px 14px;
+    border: 1px solid rgba(0,82,155,0.15);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <img
+      class="bsa-logo"
+      src="https://timbosche-sudo.github.io/Tims-Toolbox/BSA-white.png"
+      alt="BSA"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+    />
+    <span style="display:none; color:white; font-family:'Playfair Display',serif; font-size:20px; font-weight:600; letter-spacing:1px;">BSA</span>
+  </div>
+  <div class="header-right">Intelligence Suite · Internal Use</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Intelligence Suite</div>
+    <h1>Design that <em>performs.</em><br>Decisions that <em>stick.</em></h1>
+    <div class="hero-body">
+      <p>Great built environments are shaped by <strong>thousands of decisions</strong> — about space, systems, materials, time, and cost. Most of those decisions are made without the right information, too early, or in isolation.</p>
+      <p>The BSA Intelligence Suite is a growing set of tools designed to change that. Starting with the essentials — <strong>space alignment, scheduling, finish standards, life cycle cost, and decision support</strong> — and expanding toward the bigger goal: design that generates <strong>measurable outcomes</strong> and <strong>actionable insights</strong> long after the building opens.</p>
+    </div>
+  </div>
+</section>
+
+<div class="grid-section">
+  <div class="section-label">Active Tools</div>
+  <div class="tool-grid">
+
+    <a class="tool-card featured" href="YOUR_TOOL_URL_HERE" target="_blank">
+      <div class="card-icon">📐</div>
+      <span class="card-tag">Programming</span>
+      <div class="card-title">Space Alignment Tracker</div>
+      <div class="card-desc">Live dashboard comparing programmed vs. design square footage with cost impact analysis, budget gap tracking, and auto-generated strategic narrative for owner conversations.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="tool-card" href="YOUR_TOOL_URL_HERE" target="_blank">
+      <div class="card-icon">📅</div>
+      <span class="card-tag">Project Management</span>
+      <div class="card-title">Project Schedule Planner</div>
+      <div class="card-desc">Build and compare multi-project design schedules. Visualize phase overlaps, manage milestones, and identify deadline clustering.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="tool-card" href="YOUR_TOOL_URL_HERE" target="_blank">
+      <div class="card-icon">🏗️</div>
+      <span class="card-tag">Specifications</span>
+      <div class="card-title">Finish Standards Navigator</div>
+      <div class="card-desc">Finish specification tool built around BSA's prototype framework, with a Project Playbook tab for building complete finish schedules across any project type.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="tool-card" href="YOUR_TOOL_URL_HERE" target="_blank">
+      <div class="card-icon">⚖️</div>
+      <span class="card-tag">Decision Support</span>
+      <div class="card-title">Decision Matrix Tool</div>
+      <div class="card-desc">Structure complex design tradeoffs with weighted criteria. Make the reasoning behind key decisions visible, defensible, and shareable.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="tool-card" href="YOUR_TOOL_URL_HERE" target="_blank">
+      <div class="card-icon">♻️</div>
+      <span class="card-tag">Cost Analysis</span>
+      <div class="card-title">Life Cycle Cost Calculator</div>
+      <div class="card-desc">Model long-term cost implications of design decisions — connecting today's material and system choices to total cost of ownership over the facility's life.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">BSA · Intelligence Suite · Internal Use Only</div>
+  <div class="footer-badge">v1.0 · 2026</div>
+</footer>
+
+</body>
+</html>
